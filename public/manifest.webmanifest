@@ -1,0 +1,15 @@
+{
+  "name": "RIFQ — Ensemble vers une ville inclusive",
+  "short_name": "RIFQ",
+  "description": "Super-app d'accessibilité et de mobilité inclusive à Casablanca.",
+  "lang": "fr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FFFDF7",
+  "theme_color": "#23395B",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

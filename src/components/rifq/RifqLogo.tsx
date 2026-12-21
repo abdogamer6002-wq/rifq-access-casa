@@ -1,27 +1,21 @@
 import { useT } from "@/lib/rifq/i18n";
 import { cn } from "@/lib/utils";
 
-/** Squircle icon: supportive human + wheelchair user under a gold heart arc and pin. */
+/**
+ * Official RIFQ app icon (public/rifq-app-icon.svg). Its artwork is dark navy on transparent,
+ * so a neutral white rounded plate keeps its outline readable in Dark and High Contrast themes.
+ */
 export function RifqIcon({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 64 64" className={cn("shrink-0", className)} aria-hidden focusable="false">
-      <rect x="2" y="2" width="60" height="60" rx="19" fill="var(--brand-navy)" stroke="var(--brand-mist)" strokeWidth="1.5" />
-      <path
-        d="M16 25C10 13 26 8 32 18c6-10 22-5 16 7"
-        fill="none"
-        stroke="var(--brand-gold)"
-        strokeWidth="3.2"
-        strokeLinecap="round"
-      />
-      <path d="M32 22.5a3.2 3.2 0 0 1 3.2 3.2c0 2.4-3.2 5.3-3.2 5.3s-3.2-2.9-3.2-5.3a3.2 3.2 0 0 1 3.2-3.2z" fill="var(--brand-gold)" />
-      <g fill="none" stroke="var(--brand-on)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-        <circle cx="22" cy="31" r="3" fill="var(--brand-on)" stroke="none" />
-        <path d="M22 37v8h8l4 7" />
-        <circle cx="23" cy="48" r="7.5" />
-        <circle cx="44" cy="30" r="3" fill="var(--brand-on)" stroke="none" />
-        <path d="M44 36v10M44 39l-8 5M44 46l-2 8M44 46l4 8" />
-      </g>
-    </svg>
+    <img
+      src="/rifq-app-icon.svg"
+      alt="Logo RIFQ"
+      width={255}
+      height={253}
+      decoding="async"
+      className={cn("shrink-0 rounded-[24%] object-contain", className)}
+      style={{ backgroundColor: "#FFFFFF" }}
+    />
   );
 }
 

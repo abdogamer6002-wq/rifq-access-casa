@@ -33,6 +33,7 @@
   --color-gold: var(--gold);
   --color-gold-ink: var(--gold-ink);
   --color-brand-navy: var(--brand-navy);
+  --color-steel: var(--accent);
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -69,52 +70,84 @@
   --brand-gold: #c7a76c;
   --brand-on: #f4f5f6;
   --gold: #c7a76c;
-  --gold-ink: #17251f;
+  --gold-ink: #142030;
+  --marker-ink: #142030;
 
-  --bg: #fffdf7;
+  /* Blue frosted glass, light. */
+  --bg: #f5f8fc;
   --surface: #ffffff;
-  --surface-2: #f1efe6;
-  --text: #17251f;
-  --text-secondary: #4a5a53;
-  --primary: #14533c;
+  --surface-2: #eaf1f8;
+  --glass-card: rgba(255, 255, 255, 0.8);
+  --glass-bg: rgba(245, 248, 252, 0.8);
+  --text: #142030;
+  --text-secondary: #445569;
+  --primary: #23395b;
+  --accent: #426a8c;
   --on-primary: #ffffff;
   --alert: #8a5a00;
   --error: #b3261e;
-  --border: #6b7a73;
-  --glass-bg: rgba(255, 253, 247, 0.8);
-  --shadow-card: 0 1px 2px rgba(23, 37, 31, 0.06), 0 10px 28px -14px rgba(23, 37, 31, 0.28);
+  --border: #5e7287;
+  --glass-line: rgba(167, 184, 200, 0.45);
+  --glass-card-line: rgba(167, 184, 200, 0.4);
+  --glass-highlight: rgba(255, 255, 255, 0.9);
+  /* Ambient washes behind the glass: soft, cool and low-opacity, never a loud gradient. */
+  --wash:
+    radial-gradient(60rem 34rem at 0% 0%, rgba(220, 231, 243, 0.75), transparent 62%),
+    radial-gradient(48rem 30rem at 100% 38%, rgba(234, 241, 248, 0.85), transparent 60%),
+    radial-gradient(52rem 32rem at 20% 100%, rgba(220, 231, 243, 0.6), transparent 62%);
+  --shadow-card: 0 1px 2px rgba(20, 32, 48, 0.06), 0 10px 28px -14px rgba(20, 32, 48, 0.28);
 }
 
 html[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #101814;
-  --surface: #17221c;
-  --surface-2: #1f2d25;
-  --text: #f2f5f3;
-  --text-secondary: #c3cfc9;
-  --primary: #7fd1ae;
-  --on-primary: #101814;
+  --bg: #0e1520;
+  --surface: #162131;
+  --surface-2: #1d2b3f;
+  --glass-card: rgba(22, 33, 49, 0.8);
+  --glass-bg: rgba(14, 21, 32, 0.8);
+  --text: #f1f5fa;
+  --text-secondary: #c6d3e2;
+  --primary: #8ebce6;
+  --accent: #a7b8c8;
+  --on-primary: #0e1520;
   --alert: #f2c14e;
   --error: #ffb4ab;
-  --border: #8a9a92;
-  --glass-bg: rgba(16, 24, 20, 0.8);
+  --border: #7e93aa;
+  --glass-highlight: rgba(255, 255, 255, 0.1);
   --brand-navy: #2c466e;
+  --wash:
+    radial-gradient(60rem 34rem at 0% 0%, rgba(29, 49, 74, 0.6), transparent 62%),
+    radial-gradient(48rem 30rem at 100% 38%, rgba(21, 36, 56, 0.75), transparent 60%),
+    radial-gradient(52rem 32rem at 20% 100%, rgba(29, 49, 74, 0.45), transparent 62%);
   --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 28px -14px rgba(0, 0, 0, 0.7);
 }
 
-/* High contrast: AAA text, solid 2px borders, no brand gold, no gradients/shadows/blur. */
+/* Reduce transparency: solid surfaces, no blur, no ambient washes. */
+html[data-rt="true"] {
+  --glass-bg: var(--bg);
+  --glass-card: var(--surface);
+  --wash: none;
+}
+
+/* High contrast: AAA text, solid 2px borders, no brand gold, no gradients/shadows/blur/washes. */
 html[data-hc="true"] {
   --bg: #ffffff;
   --surface: #ffffff;
   --surface-2: #ffffff;
+  --glass-card: #ffffff;
+  --glass-bg: #ffffff;
   --text: #000000;
   --text-secondary: #000000;
-  --primary: #00391f;
+  --primary: #002654;
+  --accent: #002654;
   --on-primary: #ffffff;
   --alert: #000000;
   --error: #8c0000;
   --border: #000000;
-  --glass-bg: #ffffff;
+  --glass-line: var(--border);
+  --glass-card-line: var(--border);
+  --glass-highlight: transparent;
+  --wash: none;
   --gold: var(--primary);
   --gold-ink: var(--on-primary);
   --brand-navy: var(--text);
@@ -128,14 +161,16 @@ html[data-hc="true"][data-theme="dark"] {
   --bg: #000000;
   --surface: #000000;
   --surface-2: #000000;
+  --glass-card: #000000;
+  --glass-bg: #000000;
   --text: #ffffff;
   --text-secondary: #ffffff;
   --primary: #ffe45c;
+  --accent: #ffe45c;
   --on-primary: #000000;
   --alert: #ffe45c;
   --error: #ffb4ab;
   --border: #ffffff;
-  --glass-bg: #000000;
 }
 
 @layer base {
@@ -148,6 +183,8 @@ html[data-hc="true"][data-theme="dark"] {
   }
   body {
     background-color: var(--surface-2);
+    background-image: var(--wash);
+    background-attachment: fixed;
     color: var(--text);
     font-family: var(--font-sans);
     font-size: 1rem;
@@ -204,16 +241,25 @@ html[data-hc="true"][data-theme="dark"] {
     line-height: 1.4;
     font-weight: 600;
   }
+  /* Frosted panels. Standard backdrop-filter only: the build adds the -webkit- twin itself. */
   .card {
-    background: var(--surface);
-    border: 1px solid color-mix(in srgb, var(--border) 28%, transparent);
+    background: var(--glass-card);
+    backdrop-filter: blur(14px);
+    border: 1px solid var(--glass-card-line);
     border-radius: 1.5rem;
     padding: 1rem;
-    box-shadow: var(--shadow-card);
+    box-shadow:
+      inset 0 1px 0 var(--glass-highlight),
+      var(--shadow-card);
   }
   .glass {
     background: var(--glass-bg);
     backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-line);
+  }
+  .ambient {
+    background-color: var(--bg);
+    background-image: var(--wash);
   }
   .btn {
     display: inline-flex;
@@ -392,10 +438,9 @@ html[data-hc="true"][data-theme="dark"] {
   }
 }
 
-/* Reduce transparency: opaque bars, no blur. */
-html[data-rt="true"] .glass {
-  background: var(--bg);
-  backdrop-filter: none;
+/* Reduce transparency: no blur anywhere (tokens above make every surface opaque). */
+html[data-rt="true"] body * {
+  backdrop-filter: none !important;
 }
 
 /* High contrast structure. */
@@ -456,7 +501,7 @@ html[data-scale="200"] .nav-label {
   place-items: center;
 }
 .rifq-marker:focus-visible {
-  outline: 3px solid #17251f;
+  outline: 3px solid #142030;
   outline-offset: 0;
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.85);

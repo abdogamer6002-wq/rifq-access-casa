@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- **Persistence.** All app data stays in `localStorage` under the `rifq_v1_` prefix, read and written only through the typed store in `src/lib/rifq/store.ts`; do not add Lovable Cloud or Supabase unless the user asks. Why: the user wants a backend-free build, with one typed layer to swap later.
+- **Colours.** Use the theme tokens in `src/styles.css` (never raw hex in components, except map marker SVG strings and the QR code) and write only the standard `backdrop-filter`; the build adds vendor prefixes. Why: four theme states must switch live, and a hand-written `-webkit-` twin drops the blur in the published app.

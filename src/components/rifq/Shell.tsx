@@ -23,7 +23,7 @@ export function Shell({ children }: { children: ReactNode }) {
   useEffect(() => setHydrated(true), []);
   if (!hydrated) {
     return (
-      <div className="grid h-dvh place-items-center bg-bg p-6">
+      <div className="grid h-dvh place-items-center ambient p-6">
         <RifqLogo />
       </div>
     );
@@ -156,7 +156,7 @@ function App({ children }: { children: ReactNode }) {
                 onTouchStart={onTouchStart}
                 onTouchMove={onTouchMove}
                 className={cn(
-                  "relative h-full overflow-hidden bg-bg text-ink",
+                  "relative h-full overflow-hidden ambient text-ink",
                   phone ? "max-h-[900px] w-[432px] rounded-[48px] border-[10px] border-brand-navy shadow-2xl" : "w-full",
                 )}
               >
@@ -207,7 +207,7 @@ function App({ children }: { children: ReactNode }) {
                         to={n.to}
                         activeOptions={{ exact: true }}
                         className={cn(
-                          "group relative flex min-h-[48px] min-w-[48px] flex-1 basis-0 flex-col items-center justify-center rounded-full data-[status=active]:font-bold",
+                          "group/nav relative flex min-h-[48px] min-w-[48px] flex-1 basis-0 flex-col items-center justify-center rounded-full data-[status=active]:font-bold",
                           center ? "bg-gold font-semibold text-gold-ink" : "text-ink",
                         )}
                       >
@@ -215,7 +215,7 @@ function App({ children }: { children: ReactNode }) {
                         <span className="nav-label max-w-full truncate px-0.5 text-sm leading-tight">{n.label}</span>
                         {!center && (
                           <span
-                            className="absolute inset-x-0 top-0.5 mx-auto h-1 w-5 rounded-full bg-primary opacity-0 group-data-[status=active]:opacity-100"
+                            className="absolute inset-x-0 top-0.5 mx-auto h-1 w-5 rounded-full bg-primary opacity-0 group-data-[status=active]/nav:opacity-100"
                             aria-hidden
                           />
                         )}

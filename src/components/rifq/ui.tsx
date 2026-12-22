@@ -288,7 +288,7 @@ export function Modal({
               animate={{ x: 0, y: 0, scale: 1, opacity: 1 }}
               transition={{ duration: 0.25, ease: EASE }}
               {...swipe}
-              className={cn("sheet pointer-events-auto overflow-y-auto bg-bg p-4 text-ink", POSITION[side])}
+              className={cn("sheet ambient pointer-events-auto overflow-y-auto p-4 text-ink", POSITION[side])}
             >
               <div className="mb-3 flex items-start gap-2">
                 <Dialog.Title className="h2 min-w-0 flex-1 pt-2">{title}</Dialog.Title>

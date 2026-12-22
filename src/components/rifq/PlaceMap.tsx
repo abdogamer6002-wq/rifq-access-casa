@@ -9,9 +9,9 @@ import type { Place, Status } from "@/lib/rifq/types";
 // Shape AND glyph differ per reliability level, so markers never rely on colour alone.
 const SHAPES: Record<Status, string> = {
   verified:
-    '<circle cx="20" cy="20" r="17" fill="#14533C" stroke="#fff" stroke-width="3"/><path d="M20 10l8 3v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><path d="M16 19.5l3 3 5-5.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
+    '<circle cx="20" cy="20" r="17" fill="#23395B" stroke="#fff" stroke-width="3"/><path d="M20 10l8 3v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><path d="M16 19.5l3 3 5-5.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
   declared:
-    '<rect x="4" y="4" width="32" height="32" rx="6" fill="#23395B" stroke="#fff" stroke-width="3"/><circle cx="20" cy="13" r="2.4" fill="#fff"/><path d="M20 19v10" stroke="#fff" stroke-width="4" stroke-linecap="round"/>',
+    '<rect x="4" y="4" width="32" height="32" rx="6" fill="#426A8C" stroke="#fff" stroke-width="3"/><circle cx="20" cy="13" r="2.4" fill="#fff"/><path d="M20 19v10" stroke="#fff" stroke-width="4" stroke-linecap="round"/>',
   to_confirm:
     '<path d="M20 4l17 31H3z" fill="#8A5A00" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M20 15v9" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/><circle cx="20" cy="29.5" r="2.2" fill="#fff"/>',
 };

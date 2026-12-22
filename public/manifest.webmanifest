@@ -6,7 +6,7 @@
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#FFFDF7",
+  "background_color": "#F5F8FC",
   "theme_color": "#23395B",
   "icons": [
     { "src": "/rifq-app-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },

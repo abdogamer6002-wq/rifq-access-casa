@@ -16,8 +16,8 @@
  * data-theme, data-hc, data-rt (reduce transparency), data-rm (reduce motion), data-spacing.
  */
 @theme inline {
-  --font-sans: "Figtree", "IBM Plex Sans Arabic", system-ui, sans-serif;
-  --font-display: "Fraunces", "IBM Plex Sans Arabic", Georgia, serif;
+  --font-sans: "Figtree", "Noto Sans Tifinagh", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-display: "Fraunces", "Noto Sans Tifinagh", "IBM Plex Sans Arabic", Georgia, serif;
   --text-sm--line-height: 1.5;
   --text-base--line-height: 1.5;
 
@@ -274,8 +274,8 @@ html[data-hc="true"][data-theme="dark"] {
     font-weight: 600;
     text-align: center;
     transition:
-      transform 0.2s var(--ease),
-      opacity 0.2s var(--ease);
+      transform 0.3s var(--ease),
+      opacity 0.3s var(--ease);
   }
   .btn:active {
     transform: scale(0.98);
@@ -444,7 +444,8 @@ html[data-rt="true"] body * {
 }
 
 /* High contrast structure. */
-html[data-hc="true"] :is(.card, .btn, .chip, .pill, .field, .radio-card, .bar, .sheet, [role="switch"] > span) {
+html[data-hc="true"]
+  :is(.card, .btn, .chip, .pill, .field, .radio-card, .bar, .sheet, [role="switch"] > span) {
   border: 2px solid var(--border);
 }
 html[data-hc="true"] .group > * + * {
@@ -465,6 +466,14 @@ html[data-rm="true"] *::before,
 html[data-rm="true"] *::after {
   animation: none !important;
   transition: none !important;
+  scroll-behavior: auto !important;
+}
+html:is([data-rm="true"], [data-rt="true"], [data-hc="true"]) *,
+html:is([data-rm="true"], [data-rt="true"], [data-hc="true"]) *::before,
+html:is([data-rm="true"], [data-rt="true"], [data-hc="true"]) *::after {
+  animation: none !important;
+  transition: none !important;
+  filter: none !important;
   scroll-behavior: auto !important;
 }
 

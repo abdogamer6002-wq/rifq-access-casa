@@ -1,15 +1,9 @@
-export type Lang = "fr" | "ar" | "ary" | "en" | "es";
+export type Lang = "fr" | "ar" | "ary" | "en" | "es" | "zgh";
 export type Status = "verified" | "declared" | "to_confirm";
 export type Cat = "food" | "shop" | "health" | "admin" | "culture" | "transport";
 export type District = "maarif" | "gautier" | "centre";
 export type Crit =
-  | "entrance"
-  | "ramp"
-  | "elevator"
-  | "toilets"
-  | "parking"
-  | "circulation"
-  | "welcome";
+  "entrance" | "ramp" | "elevator" | "toilets" | "parking" | "circulation" | "welcome";
 export type CritVal = "yes" | "no" | "unknown";
 export type Mobility = "wheelchair" | "walking" | "stroller" | "other";
 export type Obstacle = "ramp" | "elevator" | "sidewalk" | "works" | "entrance" | "equipment";
@@ -94,6 +88,18 @@ export interface SupportMessage {
   fromSupport: boolean;
 }
 
+export interface LocalAccount {
+  id: string;
+  fullName: string;
+  email: string;
+  phone: string;
+  neighborhood: string;
+  mobility: Mobility | null;
+  language: Lang;
+  avatarColor: string;
+  updatedAt: string;
+}
+
 export interface Settings {
   lang: Lang;
   theme: "system" | "light" | "dark";
@@ -127,4 +133,6 @@ export interface DB {
   posts: Post[];
   supportTickets: SupportTicket[];
   messages: SupportMessage[];
+  localAccounts: LocalAccount[];
+  activeLocalAccountId: string | null;
 }

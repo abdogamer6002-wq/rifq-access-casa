@@ -23,7 +23,7 @@ function ServiceRoute() {
   if (!svc) {
     return (
       <Page title={t("not_found")}>
-        <Link to="/" className="btn btn-primary w-full">
+        <Link to="/" search={{}} className="btn btn-primary w-full">
           {t("back_home")}
         </Link>
       </Page>

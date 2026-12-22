@@ -24,9 +24,9 @@ export function useA11y() {
   const theme: "light" | "dark" = s.theme === "system" ? (sysDark ? "dark" : "light") : s.theme;
   return {
     theme,
-    hc: s.hc ?? sysContrast,
-    reduceTransparency: s.reduceTransparency ?? sysTransparency,
-    reduceMotion: s.reduceMotion ?? sysMotion,
+    hc: Boolean(s.hc || sysContrast),
+    reduceTransparency: Boolean(s.reduceTransparency || sysTransparency),
+    reduceMotion: Boolean(s.reduceMotion || sysMotion),
     scale: s.textScale,
     spacing: s.comfortSpacing,
   };

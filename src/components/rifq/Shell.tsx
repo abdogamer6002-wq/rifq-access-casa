@@ -1,7 +1,29 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { MotionConfig, motion } from "framer-motion";
-import { Bell, ChevronLeft, Heart, House, Map as MapIcon, MapPin, Menu, Pause, Play, Plus, User, X } from "lucide-react";
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode, type TouchEvent } from "react";
+import {
+  Accessibility,
+  Bell,
+  ChevronLeft,
+  Heart,
+  House,
+  Map as MapIcon,
+  MapPin,
+  Menu,
+  Pause,
+  Play,
+  Plus,
+  User,
+  X,
+} from "lucide-react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+  type TouchEvent,
+} from "react";
 
 import { useA11y, useMedia } from "@/lib/rifq/a11y";
 import { useT } from "@/lib/rifq/i18n";
@@ -39,10 +61,17 @@ function App({ children }: { children: ReactNode }) {
   const a = useA11y();
   const settings = useDb("settings");
   const desktop = useMedia("(min-width: 768px)");
+  const motionDisabled = a.reduceMotion || a.reduceTransparency || a.hc;
   const canPhone = settings.textScale <= 150;
   const phone = desktop && settings.frame === "phone" && canPhone;
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const home = pathname === "/";
+  const searchStr = useRouterState({ select: (s) => s.location.searchStr });
+  const view = new URLSearchParams(searchStr).get("view");
+  const standalone =
+    pathname === "/" &&
+    (view === "account" ||
+      (view !== null && ["care", "health", "transport", "sign", "family"].includes(view)));
+  const home = pathname === "/" && !standalone;
 
   const [portal, setPortal] = useState<HTMLElement | null>(null);
   const [drawer, setDrawer] = useState(false);
@@ -138,7 +167,10 @@ function App({ children }: { children: ReactNode }) {
   ] as const;
 
   return (
-    <MotionConfig reducedMotion={a.reduceMotion ? "always" : "never"} transition={{ duration: 0.22, ease: EASE }}>
+    <MotionConfig
+      reducedMotion={motionDisabled ? "always" : "never"}
+      transition={{ duration: 0.33, ease: EASE }}
+    >
       <UiContext.Provider value={ui}>
         <PortalContext.Provider value={portal}>
           <div className="flex h-dvh flex-col">
@@ -160,20 +192,47 @@ function App({ children }: { children: ReactNode }) {
                 onTouchMove={onTouchMove}
                 className={cn(
                   "relative h-full overflow-hidden ambient text-ink",
-                  phone ? "max-h-[900px] w-[432px] rounded-[48px] border-[10px] border-brand-navy shadow-2xl" : "w-full",
+                  phone
+                    ? "max-h-[900px] w-[432px] rounded-[48px] border-[10px] border-brand-navy shadow-2xl"
+                    : "w-full",
                 )}
               >
-                <div ref={scroller} className="absolute inset-0 scroll-pb-32 scroll-pt-24 overflow-y-auto overflow-x-hidden">
-                  <a href="#main" className="btn btn-primary sr-only focus:not-sr-only focus:absolute focus:start-2 focus:top-2 focus:z-40">
+                <div
+                  ref={scroller}
+                  className="absolute inset-0 scroll-pb-32 scroll-pt-24 overflow-y-auto overflow-x-hidden"
+                >
+                  <a
+                    href="#main"
+                    className="btn btn-primary sr-only focus:not-sr-only focus:absolute focus:start-2 focus:top-2 focus:z-40"
+                  >
                     {t("skip_to_content")}
                   </a>
                   <header className="glass bar sticky top-0 z-20">
                     <div className="mx-auto flex w-full max-w-3xl items-center gap-1 px-3 py-1.5">
-                      {home ? (
+                      {standalone ? (
+                        <>
+                          <a href="/" className="btn btn-secondary min-h-[48px] !px-3">
+                            <ChevronLeft className="rtl:rotate-180" aria-hidden />
+                            <span>{t("back_rifq_home")}</span>
+                          </a>
+                          <strong className="min-w-0 flex-1 truncate text-center">
+                            {view === "account"
+                              ? t("account_title")
+                              : `RIFQ ${view?.charAt(0).toUpperCase()}${view?.slice(1)}`}
+                          </strong>
+                          <Link
+                            to="/accessibility"
+                            className="btn btn-secondary min-h-[48px] !px-3"
+                            aria-label={t("a11y_title")}
+                          >
+                            <Accessibility aria-hidden />
+                          </Link>
+                        </>
+                      ) : home ? (
                         <RifqLogo variant="compact" />
                       ) : (
                         <>
-                          <Link to="/" className="icon-btn" aria-label={t("back_home")}>
+                          <Link to="/" search={{}} className="icon-btn" aria-label={t("back_home")}>
                             <ChevronLeft className="rtl:rotate-180" aria-hidden />
                           </Link>
                           <RifqIcon className="size-9" />
@@ -185,52 +244,81 @@ function App({ children }: { children: ReactNode }) {
                           <Bell aria-hidden />
                         </Link>
                       )}
-                      <button type="button" className="icon-btn" aria-label={t("menu")} onClick={() => setDrawer(true)}>
+                      <button
+                        type="button"
+                        className="icon-btn"
+                        aria-label={t("menu")}
+                        onClick={() => setDrawer(true)}
+                      >
                         <Menu aria-hidden />
+                        {standalone && <span className="sr-only">{t("menu")}</span>}
                       </button>
                     </div>
                   </header>
-                  <motion.div key={pathname} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
-                    <main id="main" ref={main} tabIndex={-1} className="mx-auto w-full max-w-3xl px-4 pb-28">
+                  <motion.div
+                    key={pathname}
+                    initial={motionDisabled ? false : { opacity: 0, y: 10, filter: "blur(4px)" }}
+                    animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                  >
+                    <main
+                      id="main"
+                      ref={main}
+                      tabIndex={-1}
+                      className="mx-auto w-full max-w-3xl px-4 pb-28"
+                    >
                       {children}
                     </main>
                   </motion.div>
                 </div>
 
-                <nav
-                  aria-label={t("nav_main")}
-                  className="glass bar absolute z-30 flex h-[3.75rem] items-center gap-1 rounded-full px-1.5 shadow-lg"
-                  style={{ insetInline: "0.75rem", bottom: "max(0.5rem, env(safe-area-inset-bottom))" }}
-                >
-                  {nav.map((n) => {
-                    const center = n.to === "/report";
-                    return (
-                      <Link
-                        key={n.to}
-                        to={n.to}
-                        activeOptions={{ exact: true }}
-                        className={cn(
-                          "group/nav relative flex min-h-[48px] min-w-[48px] flex-1 basis-0 flex-col items-center justify-center rounded-full data-[status=active]:font-bold",
-                          center ? "bg-gold font-semibold text-gold-ink" : "text-ink",
-                        )}
-                      >
-                        <n.icon className="size-[22px] shrink-0" aria-hidden />
-                        <span className="nav-label max-w-full truncate px-0.5 text-sm leading-tight">{n.label}</span>
-                        {!center && (
-                          <span
-                            className="absolute inset-x-0 top-0.5 mx-auto h-1 w-5 rounded-full bg-primary opacity-0 group-data-[status=active]/nav:opacity-100"
-                            aria-hidden
-                          />
-                        )}
-                      </Link>
-                    );
-                  })}
-                </nav>
+                {!standalone && (
+                  <nav
+                    aria-label={t("nav_main")}
+                    className="glass bar absolute z-30 flex h-[3.75rem] items-center gap-1 rounded-full px-1.5 shadow-lg"
+                    style={{
+                      insetInline: "0.75rem",
+                      bottom: "max(0.5rem, env(safe-area-inset-bottom))",
+                    }}
+                  >
+                    {nav.map((n) => {
+                      const center = n.to === "/report";
+                      return (
+                        <Link
+                          key={n.to}
+                          to={n.to}
+                          activeOptions={{ exact: true }}
+                          className={cn(
+                            "group/nav relative flex min-h-[48px] min-w-[48px] flex-1 basis-0 flex-col items-center justify-center rounded-full data-[status=active]:font-bold",
+                            center ? "bg-gold font-semibold text-gold-ink" : "text-ink",
+                          )}
+                        >
+                          <n.icon className="size-[22px] shrink-0" aria-hidden />
+                          <span className="nav-label max-w-full truncate px-0.5 text-sm leading-tight">
+                            {n.label}
+                          </span>
+                          {!center && (
+                            <span
+                              className="absolute inset-x-0 top-0.5 mx-auto h-1 w-5 rounded-full bg-primary opacity-0 group-data-[status=active]/nav:opacity-100"
+                              aria-hidden
+                            />
+                          )}
+                        </Link>
+                      );
+                    })}
+                  </nav>
+                )}
 
                 {/* Polite announcer, also visible as a short toast. */}
-                <div role="status" aria-live="polite" className="pointer-events-none absolute inset-x-4 bottom-[5.25rem] z-[60] flex justify-center">
+                <div
+                  role="status"
+                  aria-live="polite"
+                  className="pointer-events-none absolute inset-x-4 bottom-[5.25rem] z-[60] flex justify-center"
+                >
                   {toast && (
-                    <p key={toast.id} className="card !rounded-2xl !px-4 !py-2 text-center font-medium">
+                    <p
+                      key={toast.id}
+                      className="card !rounded-2xl !px-4 !py-2 text-center font-medium"
+                    >
                       {toast.text}
                     </p>
                   )}
@@ -240,8 +328,12 @@ function App({ children }: { children: ReactNode }) {
                 {island && (
                   <motion.div
                     role="status"
-                    initial={{ opacity: 0, y: -16, scale: 0.96 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    initial={
+                      motionDisabled
+                        ? false
+                        : { opacity: 0, y: -16, scale: 0.96, filter: "blur(4px)" }
+                    }
+                    animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
                     className="glass bar absolute inset-x-3 top-2 z-40 flex flex-wrap items-center gap-1 rounded-[1.75rem] border border-line p-2 shadow-lg"
                   >
                     <MapPin className="ms-2 size-5 shrink-0 text-primary" aria-hidden />
@@ -262,7 +354,12 @@ function App({ children }: { children: ReactNode }) {
                     >
                       {islandPaused ? <Play aria-hidden /> : <Pause aria-hidden />}
                     </button>
-                    <button type="button" className="icon-btn" aria-label={t("dismiss")} onClick={() => setIsland(false)}>
+                    <button
+                      type="button"
+                      className="icon-btn"
+                      aria-label={t("dismiss")}
+                      onClick={() => setIsland(false)}
+                    >
                       <X aria-hidden />
                     </button>
                   </motion.div>

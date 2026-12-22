@@ -44,6 +44,8 @@ export function defaults(): DB {
     posts: seedPosts(),
     supportTickets: [],
     messages: [],
+    localAccounts: [],
+    activeLocalAccountId: null,
   };
 }
 
@@ -485,6 +487,24 @@ export function resetAll(keepSettings: boolean): void {
   if (keepSettings) db.settings = settings;
   (Object.keys(db) as (keyof DB)[]).forEach((key) => write(key, db[key]));
   listeners.forEach((listener) => listener());
+}
+
+export function replaceDb(next: DB): boolean {
+  load();
+  const previous = db;
+  db = next;
+  let persisted = true;
+  (Object.keys(db) as (keyof DB)[]).forEach((key) => {
+    if (!write(key, db[key])) persisted = false;
+  });
+  listeners.forEach((listener) => listener());
+  if (activeUserId && cloudReady) {
+    const userId = activeUserId;
+    (Object.keys(TABLE_FOR_KEY) as CloudKey[]).forEach((key) => {
+      enqueueSync(key, previous[key], next[key], userId);
+    });
+  }
+  return persisted;
 }
 
 export async function signInWithPassword(email: string, password: string): Promise<void> {

@@ -4,6 +4,7 @@ import { Check, CircleAlert, Star, X } from "lucide-react";
 import { useContext, useId, type ButtonHTMLAttributes, type ReactNode } from "react";
 
 import { useT } from "@/lib/rifq/i18n";
+import { useA11y } from "@/lib/rifq/a11y";
 import { cn } from "@/lib/utils";
 
 import { PortalContext } from "./ui-context";
@@ -32,7 +33,13 @@ export function Chip({
   children: ReactNode;
 }) {
   return (
-    <button type="button" className="chip" aria-pressed={pressed} disabled={disabled} onClick={onClick}>
+    <button
+      type="button"
+      className="chip"
+      aria-pressed={pressed}
+      disabled={disabled}
+      onClick={onClick}
+    >
       {pressed && <Check aria-hidden />}
       {children}
     </button>
@@ -54,7 +61,12 @@ export function Segmented<T extends string | number>({
   return (
     <div role="group" aria-label={label} className="flex flex-wrap gap-2">
       {options.map((o) => (
-        <Chip key={String(o.value)} pressed={o.value === value} disabled={o.disabled ?? false} onClick={() => onChange(o.value)}>
+        <Chip
+          key={String(o.value)}
+          pressed={o.value === value}
+          disabled={o.disabled ?? false}
+          onClick={() => onChange(o.value)}
+        >
           {o.label}
         </Chip>
       ))}
@@ -102,7 +114,11 @@ export function Toggle({
               checked ? "bg-on-primary text-primary" : "bg-ink-2 text-surface",
             )}
           >
-            {checked ? <Check className="size-4" aria-hidden /> : <X className="size-4" aria-hidden />}
+            {checked ? (
+              <Check className="size-4" aria-hidden />
+            ) : (
+              <X className="size-4" aria-hidden />
+            )}
           </span>
         </span>
       </button>
@@ -119,7 +135,15 @@ const TONE: Record<Tone, string> = {
 };
 
 /** Message with icon + text (never colour alone). */
-export function Banner({ tone = "info", icon, children }: { tone?: Tone; icon: ReactNode; children: ReactNode }) {
+export function Banner({
+  tone = "info",
+  icon,
+  children,
+}: {
+  tone?: Tone;
+  icon: ReactNode;
+  children: ReactNode;
+}) {
   return (
     <div role="note" className="card flex gap-3 !p-3">
       <span className={cn("mt-0.5 shrink-0 [&_svg]:size-5", TONE[tone])} aria-hidden>
@@ -149,7 +173,11 @@ export function Field({
   label: string;
   hint?: string;
   error?: string | null;
-  children: (p: { id: string; "aria-describedby": string | undefined; "aria-invalid": boolean }) => ReactNode;
+  children: (p: {
+    id: string;
+    "aria-describedby": string | undefined;
+    "aria-invalid": boolean;
+  }) => ReactNode;
 }) {
   const id = useId();
   const described = [hint ? `${id}-h` : "", error ? `${id}-e` : ""].filter(Boolean).join(" ");
@@ -189,9 +217,18 @@ export function RadioCards<T extends string | number>({
   return (
     <fieldset aria-describedby={error ? `${name}-e` : undefined}>
       <legend className="mb-2 font-medium">{legend}</legend>
-      <div className={compact ? "flex flex-wrap gap-2" : "grid grid-cols-[repeat(auto-fill,minmax(min(100%,9.5rem),1fr))] gap-2"}>
+      <div
+        className={
+          compact
+            ? "flex flex-wrap gap-2"
+            : "grid grid-cols-[repeat(auto-fill,minmax(min(100%,9.5rem),1fr))] gap-2"
+        }
+      >
         {options.map((o) => (
-          <label key={String(o.value)} className={cn("radio-card", compact && "justify-center !px-2 font-semibold")}>
+          <label
+            key={String(o.value)}
+            className={cn("radio-card", compact && "justify-center !px-2 font-semibold")}
+          >
             <input
               type="radio"
               className="sr-only"
@@ -218,7 +255,11 @@ export function Stars({ value }: { value: number }) {
   return (
     <span className="inline-flex items-center gap-0.5">
       {[1, 2, 3, 4, 5].map((n) => (
-        <Star key={n} className={cn("size-4", n <= value ? "fill-current text-alert" : "text-ink-2")} aria-hidden />
+        <Star
+          key={n}
+          className={cn("size-4", n <= value ? "fill-current text-alert" : "text-ink-2")}
+          aria-hidden
+        />
       ))}
       <span className="sr-only">{t("n_stars", { n: value })}</span>
     </span>
@@ -252,6 +293,8 @@ export function Modal({
 }) {
   const container = useContext(PortalContext);
   const { t, dir } = useT();
+  const a = useA11y();
+  const motionDisabled = a.reduceMotion || a.reduceTransparency || a.hc;
   const sign = dir === "rtl" ? -1 : 1;
   const from =
     side === "end"
@@ -284,11 +327,14 @@ export function Modal({
         >
           <Dialog.Content asChild aria-describedby={undefined}>
             <motion.div
-              initial={from}
-              animate={{ x: 0, y: 0, scale: 1, opacity: 1 }}
-              transition={{ duration: 0.25, ease: EASE }}
+              initial={motionDisabled ? false : { ...from, filter: "blur(4px)" }}
+              animate={{ x: 0, y: 0, scale: 1, opacity: 1, filter: "blur(0px)" }}
+              transition={{ duration: motionDisabled ? 0 : 0.375, ease: EASE }}
               {...swipe}
-              className={cn("sheet ambient pointer-events-auto overflow-y-auto p-4 text-ink", POSITION[side])}
+              className={cn(
+                "sheet ambient pointer-events-auto overflow-y-auto p-4 text-ink",
+                POSITION[side],
+              )}
             >
               <div className="mb-3 flex items-start gap-2">
                 <Dialog.Title className="h2 min-w-0 flex-1 pt-2">{title}</Dialog.Title>
@@ -344,7 +390,10 @@ export function Stepper({ steps, current }: { steps: string[]; current: number }
         <li
           key={s}
           aria-current={i === current ? "step" : undefined}
-          className={cn("flex items-center gap-2", i === current ? "font-semibold text-ink" : "text-ink-2")}
+          className={cn(
+            "flex items-center gap-2",
+            i === current ? "font-semibold text-ink" : "text-ink-2",
+          )}
         >
           <span
             className={cn(
@@ -362,7 +411,15 @@ export function Stepper({ steps, current }: { steps: string[]; current: number }
   );
 }
 
-export function Page({ title, intro, children }: { title: string; intro?: string; children: ReactNode }) {
+export function Page({
+  title,
+  intro,
+  children,
+}: {
+  title: string;
+  intro?: string;
+  children: ReactNode;
+}) {
   return (
     <div className="space-y-4 pt-4">
       <div>

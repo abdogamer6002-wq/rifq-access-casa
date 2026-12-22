@@ -29,6 +29,7 @@ import { useUi } from "./ui-context";
 type To = NonNullable<LinkProps["to"]>;
 const LINKS: { to: To; icon: LucideIcon; label: Key }[][] = [
   [
+    { to: "/", icon: User, label: "dr_account" },
     { to: "/profile", icon: User, label: "dr_profile" },
     { to: "/favorites", icon: Heart, label: "nav_fav" },
     { to: "/my-reports", icon: Flag, label: "dr_reports" },

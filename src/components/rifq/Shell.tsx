@@ -5,7 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode, type
 
 import { useA11y, useMedia } from "@/lib/rifq/a11y";
 import { useT } from "@/lib/rifq/i18n";
-import { getDb, setDb, useDb } from "@/lib/rifq/store";
+import { getDb, initializeCloudSync, setDb, useDb } from "@/lib/rifq/store";
 import { cn } from "@/lib/utils";
 
 import { Drawer } from "./Drawer";
@@ -20,7 +20,10 @@ const ISLAND_MS = 10000;
 /** The demo is 100% client-side: render the app only once localStorage is readable. */
 export function Shell({ children }: { children: ReactNode }) {
   const [hydrated, setHydrated] = useState(false);
-  useEffect(() => setHydrated(true), []);
+  useEffect(() => {
+    setHydrated(true);
+    initializeCloudSync();
+  }, []);
   if (!hydrated) {
     return (
       <div className="grid h-dvh place-items-center ambient p-6">

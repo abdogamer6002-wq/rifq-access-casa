@@ -79,6 +79,21 @@ export interface Post {
   flagged: boolean;
 }
 
+export interface SupportTicket {
+  id: string;
+  subject: string;
+  status: "open" | "closed";
+  createdAt: string;
+}
+
+export interface SupportMessage {
+  id: string;
+  ticketId: string;
+  body: string;
+  createdAt: string;
+  fromSupport: boolean;
+}
+
 export interface Settings {
   lang: Lang;
   theme: "system" | "light" | "dark";
@@ -110,4 +125,6 @@ export interface DB {
   surveys: Survey[];
   scans: Record<string, number>;
   posts: Post[];
+  supportTickets: SupportTicket[];
+  messages: SupportMessage[];
 }

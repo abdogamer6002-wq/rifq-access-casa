@@ -1,6 +1,6 @@
 # Rifq Access Casa
 
-Create the complete interactive mobile-first PWA demo below in ONE single comprehensive generation (no Supabase/backend, 100% client-side `localStorage` under prefix `rifq_v1_`, zero API keys). Keep code lean, modular, and TypeScript-clean so it compiles on the first try without extra fix loops.
+RIFQ Access Casa is a mobile-first accessibility PWA for Casablanca. Accessibility preferences and offline demo data remain in `localStorage` under the `rifq_v1_` prefix. Shared app records can optionally sync between authenticated devices through Supabase Realtime.
 
 ========================================================
 APP: RIFQ — Inclusive Accessibility & Mobility Super-App
@@ -103,6 +103,15 @@ FINAL CHECK BEFORE DELIVERING: zero TypeScript errors, zero broken links, all 5 
 This project was built with [Lovable](https://lovable.dev).
 
 **Live app**: https://rifq-access-casa.lovable.app
+
+## Supabase live sync
+
+1. Copy your Supabase **Project URL** and **publishable key** into `.env.local` as `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`. Never use a secret or service-role key in the browser app.
+2. In your Supabase project, open **SQL Editor**, paste the entire contents of `supabase_setup.sql`, and run it. This creates the tables, Casablanca demo records, Realtime publication entries, and Row Level Security policies.
+3. In Netlify, add the same two environment variable names for the site, then redeploy.
+4. Open RIFQ on each phone and create/sign in to the same account from **Profil**. Places, reports, reviews, and forum posts are shared between signed-in users; bookings, support tickets, and their messages are private to the signed-in account.
+
+The moderation screen is restricted to users whose trusted Supabase `app_metadata.role` is `admin`. Assign that role only through a trusted Supabase administrator workflow; never accept an admin role from client-editable user metadata. If Supabase is not configured, RIFQ continues in local demo mode.
 
 ## Build with Lovable
 

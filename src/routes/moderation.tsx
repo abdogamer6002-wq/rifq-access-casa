@@ -4,9 +4,10 @@ import { useState } from "react";
 import { ReportCard } from "@/components/rifq/ReportCard";
 import { Btn, Page, Segmented } from "@/components/rifq/ui";
 import { useUi } from "@/components/rifq/ui-context";
+import { cloudCopy } from "@/lib/rifq/cloud-copy";
 import { useT } from "@/lib/rifq/i18n";
 import { seo } from "@/lib/rifq/seo";
-import { moderateReport, useDb } from "@/lib/rifq/store";
+import { moderateReport, useCloudSync, useDb } from "@/lib/rifq/store";
 import type { Report } from "@/lib/rifq/types";
 
 export const Route = createFileRoute("/moderation")({
@@ -15,8 +16,9 @@ export const Route = createFileRoute("/moderation")({
 });
 
 function ModerationPage() {
-  const { t } = useT();
+  const { t, lang } = useT();
   const ui = useUi();
+  const cloud = useCloudSync();
   const reports = useDb("reports");
   const [tab, setTab] = useState<Report["status"]>("pending");
   const list = reports.filter((r) => r.status === tab);
@@ -25,6 +27,10 @@ function ModerationPage() {
     moderateReport(id, action);
     ui.announce(t("mod_done"));
   };
+
+  if (cloud.configured && cloud.role !== "admin") {
+    return <Page title={t("dr_moderation")}><p className="card" role="status">{cloudCopy(lang).adminOnly}</p></Page>;
+  }
 
   return (
     <Page title={t("dr_moderation")} intro={t("mod_intro")}>
